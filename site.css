@@ -226,6 +226,16 @@ h2 {
   text-transform: uppercase;
 }
 
+/* A question on the front page. Ink on paper, like the words under it. */
+h3 {
+  margin: 1.3rem 0 0.25rem;
+  font: 600 1.06rem/1.35 var(--text);
+}
+
+h2 + h3 {
+  margin-top: 0.7rem;
+}
+
 p,
 ul,
 ol {
@@ -285,6 +295,10 @@ code {
   padding: 0;
   list-style: none;
   border-top: 3px solid var(--ink);
+}
+
+section + .doors {
+  margin-top: 2.4rem;
 }
 
 .doors a {
