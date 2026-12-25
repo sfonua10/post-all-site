@@ -1,43 +1,148 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Post All</title>
-    <meta name="description" content="One video, posted to all your apps, from your own computer." />
-    <link rel="icon" href="favicon.png" type="image/png" />
-    <meta name="theme-color" content="#08798f" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Post All: one video, all your apps</title>
+    <meta
+      name="description"
+      content="Post All runs on your own computer. Drop in one video, say what it is in one line, and it posts to your own YouTube, Instagram, Facebook and X accounts."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="apple-touch-icon" href="icon-180.png" />
-    <link rel="stylesheet" href="site.css" />
+    <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="home.css" />
   </head>
   <body>
-    <div class="page">
+    <div class="wrap">
       <header class="top">
-        <a class="name" href="./"><img src="icon-180.png" alt="" width="36" height="36" />Post All</a>
+        <a class="name" href="#top"><img src="icon-180.png" alt="" width="36" height="36" />Post All</a>
         <nav aria-label="Pages">
+          <a href="#how">How it works</a>
           <a href="privacy.html">Privacy</a>
           <a href="delete-data.html">Delete your data</a>
         </nav>
       </header>
 
-      <main>
-        <h1>One video. All your apps.</h1>
-        <p class="lead">
-          Post All runs on your own computer. Drop in a video, say what it is in one line, and it posts to your own
-          YouTube, Instagram, Facebook and X accounts, each with its own words.
+      <main id="top">
+        <section class="pitch">
+          <div class="pitch-words">
+            <h1>One video.<br />All your apps.</h1>
+            <p class="lead">
+              Drop in a video, say what it is in one line, and it posts to your own YouTube, Instagram, Facebook and X
+              accounts, each with its own words.
+            </p>
+            <a class="button" href="#how">See how it works</a>
+            <p class="note">Runs on your own computer. No Post All account, no Post All server.</p>
+          </div>
+
+          <figure class="fan">
+            <div class="clip">
+              <div class="video">
+                <svg aria-hidden="true" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice">
+                  <rect width="90" height="160" fill="#e3f5ed" />
+                  <circle cx="64" cy="40" r="12" fill="#ffffff" />
+                  <path d="M0 100 Q28 68 56 94 T90 86 V160 H0Z" fill="#0a7f6a" />
+                  <path d="M0 124 Q32 100 64 122 T90 118 V160 H0Z" fill="#0b6b5a" />
+                </svg>
+                <span class="play"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+              </div>
+              <p>“First ride on the new trail behind the house”</p>
+            </div>
+            <svg class="arrows" aria-hidden="true" width="56" height="320" viewBox="0 0 56 320"><path d="M2 160 C30 160 26 40 52 40M45 34l7 6-7 6" /><path d="M2 160 C30 160 26 120 52 120M45 114l7 6-7 6" /><path d="M2 160 C30 160 26 200 52 200M45 194l7 6-7 6" /><path d="M2 160 C30 160 26 280 52 280M45 274l7 6-7 6" /></svg>
+            <figcaption class="hidden">One video and one line become four posts:</figcaption>
+            <ul class="posts">
+              <li>
+                <img src="logos/youtube.svg" alt="" width="20" height="20" />
+                <span><strong>YouTube</strong> <span class="words">First ride on the new backyard trail</span></span>
+                <span class="state"><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg><span class="hidden">Posted</span></span>
+              </li>
+              <li>
+                <img src="logos/instagram.svg" alt="" width="20" height="20" />
+                <span><strong>Instagram</strong> <span class="words">New trail, first lap. Still grinning. #mtb</span></span>
+                <span class="state"><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg><span class="hidden">Posted</span></span>
+              </li>
+              <li>
+                <img src="logos/facebook.svg" alt="" width="20" height="20" />
+                <span><strong>Facebook</strong> <span class="words">We finally finished the trail behind the house.</span></span>
+                <span class="state"><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg><span class="hidden">Posted</span></span>
+              </li>
+              <li>
+                <img src="logos/x.svg" alt="" width="20" height="20" />
+                <span><strong>X</strong> <span class="words">Built a trail. Rode it. Would ride again.</span></span>
+                <span class="state"><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg><span class="hidden">Posted</span></span>
+              </li>
+            </ul>
+          </figure>
+        </section>
+
+        <p class="where-to">
+          <span class="quiet">Posts for you to</span>
+          <span class="app"><img src="logos/youtube.svg" alt="" width="20" height="20" />YouTube</span>
+          <span class="app"><img src="logos/instagram.svg" alt="" width="20" height="20" />Instagram</span>
+          <span class="app"><img src="logos/facebook.svg" alt="" width="20" height="20" />Facebook</span>
+          <span class="app"><img src="logos/x.svg" alt="" width="20" height="20" />X</span>
+          <span class="quiet last">and gets <span class="app"><img src="logos/tiktok.svg" alt="" width="20" height="20" />TikTok</span> ready for you to post.</span>
         </p>
 
-        <ul class="doors">
-          <li>
-            <a href="privacy.html">Privacy <span>What it keeps, and where</span></a>
-          </li>
-          <li>
-            <a href="delete-data.html">Delete your data <span>Three steps, all yours to take</span></a>
-          </li>
-        </ul>
+        <section class="how" id="how">
+          <div class="how-top">
+            <h2>How it works</h2>
+            <p>A 24 second video, no sound</p>
+          </div>
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            width="1920"
+            height="1080"
+            poster="media/how-it-works.png"
+            aria-label="How it works: a 24 second video with no sound. It shows the three steps below."
+          >
+            <source src="media/how-it-works.mp4" type="video/mp4" />
+            <source src="media/how-it-works.webm" type="video/webm" />
+            <a href="media/how-it-works.mp4">Watch the video</a>
+          </video>
+          <ol class="steps">
+            <li>
+              <p class="step">Step 1</p>
+              <h3>Drop in a video</h3>
+              <p>One file. Your original is never changed.</p>
+            </li>
+            <li>
+              <p class="step">Step 2</p>
+              <h3>Say what it is in one line</h3>
+              <p>Each app gets its own caption and title. Change any of them before you post.</p>
+            </li>
+            <li>
+              <p class="step">Step 3</p>
+              <h3>Press Post</h3>
+              <p>The video goes straight from your computer to the apps you picked.</p>
+            </li>
+          </ol>
+        </section>
       </main>
-
-      <footer>Post All · <a href="privacy.html">Privacy</a> · <a href="delete-data.html">Delete your data</a></footer>
     </div>
+
+    <section class="kept">
+      <div class="wrap">
+        <h2>It all stays on your computer.</h2>
+        <ul class="promises">
+          <li><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>Post All runs on your own computer. There is no Post All account and no Post All server.</li>
+          <li><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>Your sign-ins, your videos and your captions are kept on your computer and nowhere else.</li>
+          <li><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>A video leaves your computer only when you press Post, and it goes straight to the apps you picked.</li>
+        </ul>
+        <p class="actions">
+          <a class="button line" href="privacy.html">Read the privacy page</a>
+          <a class="plain" href="delete-data.html">Delete your data</a>
+        </p>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      <span>Post All</span>
+      <span class="foot-links"><a href="privacy.html">Privacy</a><a href="delete-data.html">Delete your data</a></span>
+    </footer>
   </body>
 </html>

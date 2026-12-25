@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>How it works · Post All (video source)</title>
+    <!-- The source of the "How it works" video on the front page. Open it in a browser to watch it play, or run
+         render.sh to turn it into the files in media/. It is drawn with the site's own colours, typefaces and
+         logos, so a change there can be carried into the video by rendering it again. Nothing links to this page,
+         and it is the only page here with a script: the script is what moves things. -->
+    <style>
+      @font-face { font-family: 'Bricolage Grotesque'; src: url('../../fonts/bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; }
+      @font-face { font-family: 'Instrument Sans'; src: url('../../fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; }
+      :root { --green: #0a7f6a; --deep: #0b6b5a; --pine: #062b24; --mint: #e3f5ed; --line: #cfe6dc; --soft: #46615a; }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { height: 100%; background: #111; overflow: hidden; }
+      body { display: flex; align-items: center; justify-content: center; }
+      #frame { position: relative; flex: none; width: 1280px; height: 720px; overflow: hidden; background: #fff; color: var(--pine); font: 400 24px/1.4 'Instrument Sans', sans-serif; }
+      h1, h2, h3 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; }
+      svg.s { flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      #stage, #card { position: absolute; inset: 0; background: #fff; }
+
+      /* The title card: the picture the video starts from and comes back to. */
+      #brand { position: absolute; left: 64px; top: 40px; display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 600; }
+      #brand img { width: 36px; height: 36px; border-radius: 9px; }
+      #card h1 { position: absolute; left: 64px; top: 92px; font-size: 64px; line-height: 1; letter-spacing: -0.03em; }
+      #badge { position: absolute; right: 64px; top: 92px; height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 32px 0 24px; border-radius: 999px; background: var(--green); color: #fff; font-weight: 600; }
+      .col { position: absolute; top: 192px; width: 352px; }
+      .col .show { height: 200px; padding: 24px; border-radius: 12px; background: var(--mint); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+      .col .show.drop > span { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--green); border-radius: 12px; }
+      .col .step { position: relative; margin-top: 20px; font-size: 18px; font-weight: 600; color: var(--deep); display: flex; align-items: center; }
+      .col .done { width: 0; overflow: hidden; display: flex; }
+      .col h3 { margin: 4px 0 8px; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; }
+      .col p:last-child { font-size: 20px; line-height: 1.45; color: var(--soft); }
+      .chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; background: #fff; font-size: 18px; font-weight: 600; }
+      .mini-typed { width: 100%; padding: 16px 20px; border-radius: 12px; border: 2px solid var(--pine); background: #fff; font-size: 20px; font-weight: 600; line-height: 1.35; }
+      .mini-typed i { display: inline-block; width: 2px; height: 24px; margin-left: 3px; background: var(--green); vertical-align: -5px; }
+      .mini-press { display: inline-flex; align-items: center; height: 56px; padding: 0 28px; border-radius: 999px; background: var(--green); color: #fff; font-size: 20px; font-weight: 600; }
+      .mini-ticks { display: flex; gap: 20px; color: var(--green); }
+      .mini-ticks span { display: flex; align-items: center; gap: 4px; }
+      .mini-ticks img { width: 22px; height: 22px; }
+
+      /* The stage: one video on the left, what it turns into on the right. */
+      .cap { position: absolute; left: 64px; top: 44px; width: 840px; opacity: 0; }
+      .cap span { display: block; font-size: 20px; font-weight: 600; color: var(--deep); }
+      .cap h2 { margin: 4px 0 8px; font-size: 56px; line-height: 1.05; letter-spacing: -0.03em; }
+      .cap p { color: var(--soft); }
+      #zone { position: absolute; left: 400px; top: 232px; width: 480px; height: 426px; border-radius: 12px; border: 3px dashed var(--green); background: var(--mint); opacity: 0; }
+      #zone span { position: absolute; left: 0; right: 0; bottom: 40px; text-align: center; font-size: 20px; font-weight: 600; color: var(--deep); }
+      #file { position: absolute; left: 480px; top: 401px; width: 320px; height: 88px; padding: 0 20px; display: flex; align-items: center; gap: 16px; border-radius: 12px; border: 2px solid var(--pine); background: #fff; opacity: 0; }
+      #file i { flex: none; width: 48px; height: 48px; border-radius: 8px; background: var(--pine); display: flex; align-items: center; justify-content: center; }
+      #file b { display: block; font-size: 22px; font-weight: 600; line-height: 1.25; }
+      #file small { display: block; font-size: 18px; color: var(--soft); }
+      .cursor { position: absolute; width: 36px; height: 36px; opacity: 0; }
+      #cursor1 { left: 730px; top: 452px; }
+      #cursor2 { left: 1100px; top: 118px; }
+      #phone { position: absolute; left: 64px; top: 232px; width: 240px; height: 426px; border-radius: 12px; background: var(--mint); overflow: hidden; opacity: 0; }
+      #phone > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+      #line { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; border-radius: 8px; background: #fff; font-size: 16px; font-weight: 600; line-height: 1.3; opacity: 0; }
+      #label { position: absolute; left: 440px; top: 316px; font-size: 22px; font-weight: 600; opacity: 0; }
+      #field { position: absolute; left: 440px; top: 360px; width: 776px; height: 88px; border-radius: 12px; border: 3px solid var(--pine); background: #fff; opacity: 0; }
+      #typed { position: absolute; left: 24px; top: 0; height: 82px; display: flex; align-items: center; font-size: 28px; font-weight: 600; white-space: pre; }
+      #typed span { opacity: 0; }
+      #caret { position: absolute; left: 24px; top: 24px; width: 3px; height: 34px; background: var(--green); }
+      #arrows { position: absolute; inset: 0; }
+      #arrows path { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      #arrows .a { stroke-dasharray: 1 3; stroke-dashoffset: 1.1; }
+      #arrows .h { opacity: 0; }
+      #arrows .p { stroke-width: 7; stroke-dasharray: 0.2 3; stroke-dashoffset: 0.35; }
+      .row { position: absolute; left: 440px; width: 776px; height: 85px; display: flex; align-items: center; gap: 20px; border-bottom: 2px solid var(--line); opacity: 0; }
+      .row img { flex: none; width: 30px; height: 30px; }
+      .row b { display: block; font-size: 24px; font-weight: 600; line-height: 1.25; }
+      .row .words { display: block; font-size: 19px; line-height: 1.35; color: var(--soft); white-space: nowrap; opacity: 0; }
+      .tag { position: absolute; right: 0; top: 22px; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 999px; font-size: 18px; font-weight: 600; opacity: 0; }
+      .tag.going { background: var(--mint); color: var(--deep); }
+      .tag.gone { padding-right: 0; color: var(--deep); }
+      #tiktok .words { opacity: 1; }
+      #tiktok .tag { opacity: 1; border: 2px solid var(--pine); }
+      #press, #pressed { position: absolute; left: 936px; top: 76px; width: 280px; height: 72px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 24px; font-weight: 600; opacity: 0; }
+      #press { background: var(--green); color: #fff; }
+      #pressed { background: var(--mint); color: var(--deep); }
+    </style>
+  </head>
+  <body>
+    <div id="frame">
+      <div id="stage">
+        <div class="cap" id="cap1"><span>Step 1</span><h2>Drop in a video</h2><p>One file. Your original is never changed.</p></div>
+        <div class="cap" id="cap2"><span>Step 2</span><h2>Say what it is in one line</h2><p>Each app gets its own caption and title. Change any of them before you post.</p></div>
+        <div class="cap" id="cap3"><span>Step 3</span><h2>Press Post</h2><p>The video goes straight from your computer to the apps you picked.</p></div>
+
+        <div id="zone"><span>Drop a video here</span></div>
+        <svg id="arrows" width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true"><path class="a" pathLength="1" d="M324 445 C376 445 372 274 424 274" /><path class="h" d="M412 263l12 11-12 11" /><path class="a" pathLength="1" d="M324 445 C376 445 372 359 424 359" /><path class="h" d="M412 348l12 11-12 11" /><path class="a" pathLength="1" d="M324 445 C376 445 372 444 424 444" /><path class="h" d="M412 433l12 11-12 11" /><path class="a" pathLength="1" d="M324 445 C376 445 372 529 424 529" /><path class="h" d="M412 518l12 11-12 11" /><path class="p" pathLength="1" d="M324 445 C376 445 372 274 424 274" /><path class="p" pathLength="1" d="M324 445 C376 445 372 359 424 359" /><path class="p" pathLength="1" d="M324 445 C376 445 372 444 424 444" /><path class="p" pathLength="1" d="M324 445 C376 445 372 529 424 529" /></svg>
+        <div id="phone">
+          <svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="90" height="160" fill="#e3f5ed" /><circle cx="64" cy="40" r="12" fill="#fff" /><path d="M0 100 Q28 68 56 94 T90 86 V160 H0Z" fill="#0a7f6a" /><path d="M0 124 Q32 100 64 122 T90 118 V160 H0Z" fill="#0b6b5a" /></svg>
+          <span id="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="#062b24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span id="line">First ride on the new trail behind the house</span>
+        </div>
+        <div id="file"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i><span><b>first-ride.mov</b><small>0:42 · 86 MB</small></span></div>
+        <div id="label">What is this video?</div>
+        <div id="field"><div id="typed"></div><span id="caret"></span></div>
+
+        <div class="row post" style="top: 232px"><img src="../../logos/youtube.svg" alt="" /><div><b>YouTube</b><span class="words">First ride on the new backyard trail</span></div><span class="tag going"><svg class="s" width="18" height="18" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Posting</span><span class="tag gone"><svg class="s" width="22" height="22" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Posted</span></div>
+        <div class="row post" style="top: 317px"><img src="../../logos/instagram.svg" alt="" /><div><b>Instagram</b><span class="words">New trail, first lap. Still grinning. #mtb</span></div><span class="tag going"><svg class="s" width="18" height="18" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Posting</span><span class="tag gone"><svg class="s" width="22" height="22" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Posted</span></div>
+        <div class="row post" style="top: 402px"><img src="../../logos/facebook.svg" alt="" /><div><b>Facebook</b><span class="words">We finally finished the trail behind the house.</span></div><span class="tag going"><svg class="s" width="18" height="18" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Posting</span><span class="tag gone"><svg class="s" width="22" height="22" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Posted</span></div>
+        <div class="row post" style="top: 487px"><img src="../../logos/x.svg" alt="" /><div><b>X</b><span class="words">Built a trail. Rode it. Would ride again.</span></div><span class="tag going"><svg class="s" width="18" height="18" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Posting</span><span class="tag gone"><svg class="s" width="22" height="22" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Posted</span></div>
+        <div class="row" id="tiktok" style="top: 572px"><img src="../../logos/tiktok.svg" alt="" /><div><b>TikTok</b><span class="words">File and caption ready. You post this one yourself.</span></div><span class="tag"><svg class="s" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Ready for you</span></div>
+        <div id="press">Post to 4 apps</div>
+        <div id="pressed"><svg class="s" width="24" height="24" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Posted to 4 apps</div>
+        <svg class="cursor" id="cursor1" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11.5h-7.2L8 21z" fill="#062b24" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" /></svg>
+        <svg class="cursor" id="cursor2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 11.5h-7.2L8 21z" fill="#062b24" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" /></svg>
+      </div>
+
+      <div id="card">
+        <div id="brand"><img src="../../icon-180.png" alt="" />Post All</div>
+        <h1>How it works</h1>
+        <div id="badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg><span id="badge-words">Watch</span></div>
+        <div class="col" style="left: 64px">
+          <div class="show drop"><span><span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="#062b24"><path d="M8 5v14l11-7z"/></svg>first-ride.mov</span></span></div>
+          <p class="step"><span class="done"><svg class="s" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Step 1</p>
+          <h3>Drop in a video</h3>
+          <p>One file. Your original is never changed.</p>
+        </div>
+        <div class="col" style="left: 464px">
+          <div class="show"><span class="mini-typed">First ride on the new trail behind the house<i></i></span></div>
+          <p class="step"><span class="done"><svg class="s" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Step 2</p>
+          <h3>Say what it is in one line</h3>
+          <p>Each app gets its own caption and title. Change any of them before you post.</p>
+        </div>
+        <div class="col" style="left: 864px">
+          <div class="show"><span class="mini-press">Post to 4 apps</span><span class="mini-ticks"><span><img src="../../logos/youtube.svg" alt="" /><svg class="s" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><img src="../../logos/instagram.svg" alt="" /><svg class="s" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><img src="../../logos/facebook.svg" alt="" /><svg class="s" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><img src="../../logos/x.svg" alt="" /><svg class="s" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span></div>
+          <p class="step"><span class="done"><svg class="s" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>Step 3</p>
+          <h3>Press Post</h3>
+          <p>The video goes straight from your computer to the apps you picked.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Every move is listed here by the second it starts, so the same page can play live in a browser and be
+      // stepped through one frame at a time by render.js. Timings follow the design system: 160 ms to press,
+      // 320 ms to appear, 640 ms to fan out, 80 ms between items, all easing to a stop.
+      const DURATION = 24;
+      const OUT = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+      const BOTH = 'cubic-bezier(0.5, 0, 0.2, 1)';
+      const all = [];
+      const $ = (sel) => [...document.querySelectorAll(sel)];
+      function move(target, start, seconds, frames, easing = OUT) {
+        const els = typeof target === 'string' ? $(target) : [target];
+        for (const el of els) {
+          all.push(el.animate(frames, { delay: start * 1000, duration: Math.max(seconds * 1000, 1), fill: 'forwards', easing }));
+        }
+      }
+      const show = (target, start, seconds = 0.32) => move(target, start, seconds, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }]);
+      const hide = (target, start, seconds = 0.32) => move(target, start, seconds, [{ opacity: 0 }]);
+
+      function build() {
+        document.getElementById('badge-words').textContent = 'Watch · ' + DURATION + ' sec';
+
+        // The one line, a letter at a time.
+        const typed = document.getElementById('typed');
+        const letters = [...'First ride on the new trail behind the house'].map((ch) => {
+          const el = document.createElement('span');
+          el.textContent = ch;
+          typed.appendChild(el);
+          return el;
+        });
+
+        // Title card.
+        hide('#badge', 0.3);
+        hide('#card', 1.3, 0.5);
+
+        // Step 1: drop in a video.
+        show('#cap1', 1.6, 0.5);
+        move('#zone', 1.7, 0.5, [{ opacity: 1 }]);
+        const fly = ['translate(470px, -300px)', 'translate(140px, -50px)', 'translate(0, 0)'].map((t, i) => ({ transform: t, offset: [0, 0.62, 1][i] }));
+        move('#file, #cursor1', 2.3, 0.2, [{ opacity: 1 }]);
+        move('#file, #cursor1', 2.4, 1.2, fly, BOTH);
+        move('#zone', 3.6, 0.16, [{ backgroundColor: '#fff' }]);
+        hide('#zone span', 3.6, 0.16);
+        move('#cursor1', 3.8, 0.64, [{ transform: 'translate(220px, 170px)', opacity: 0 }], BOTH);
+        hide('#file', 4.2);
+        move('#phone', 4.3, 0.5, [{ opacity: 0, transform: 'translate(456px, 0)' }, { opacity: 1, transform: 'translate(456px, 0)' }]);
+        hide('#zone', 4.5);
+        move('#phone', 5.1, 0.64, [{ transform: 'none' }], BOTH);
+
+        // Step 2: say what it is in one line.
+        hide('#cap1', 6.2);
+        show('#cap2', 6.5, 0.5);
+        show('#label, #field', 6.8);
+        letters.forEach((el, i) => {
+          move(el, 7.3 + i * 0.055, 0.001, [{ opacity: 1 }]);
+          move('#caret', 7.3 + i * 0.055, 0.001, [{ left: 24 + el.offsetLeft + el.offsetWidth + 2 + 'px' }]);
+        });
+        hide('#label, #field', 10.1);
+        move('#line', 10.3, 0.32, [{ opacity: 1 }]);
+        $('#arrows .a').forEach((p, i) => move(p, 10.6 + i * 0.08, 0.64, [{ strokeDashoffset: 0 }]));
+        $('#arrows .h').forEach((p, i) => move(p, 11.0 + i * 0.08, 0.2, [{ opacity: 1 }]));
+        $('.post').forEach((row, i) => {
+          move(row, 10.7 + i * 0.08, 0.64, [{ opacity: 0, transform: 'translateX(-96px)' }, { opacity: 1, transform: 'none' }]);
+          move(row.querySelector('.words'), 11.5 + i * 0.12, 0.32, [{ opacity: 1 }]);
+        });
+
+        // Step 3: press Post.
+        hide('#cap2', 14.2);
+        show('#cap3', 14.5, 0.5);
+        show('#press', 14.8);
+        move('#cursor2', 15.1, 0.8, [{ opacity: 0, transform: 'translate(120px, 300px)' }, { opacity: 1, offset: 0.25 }, { opacity: 1, transform: 'none' }], BOTH);
+        move('#press', 15.95, 0.16, [{ transform: 'scale(0.96)', backgroundColor: '#0b6b5a' }]);
+        move('#press', 16.11, 0.16, [{ transform: 'none', backgroundColor: '#0a7f6a' }]);
+        move('.post .going', 16.1, 0.2, [{ opacity: 1 }]);
+        move('#cursor2', 16.3, 0.64, [{ transform: 'translate(100px, 140px)', opacity: 0 }], BOTH);
+        $('#arrows .p').forEach((p, i) => move(p, 16.2 + i * 0.3, 0.7, [{ strokeDashoffset: -1.15 }], 'cubic-bezier(0.4, 0, 0.6, 1)'));
+        $('.post').forEach((row, i) => {
+          hide(row.querySelector('.going'), 16.8 + i * 0.3, 0.16);
+          move(row.querySelector('.gone'), 16.9 + i * 0.3, 0.32, [{ opacity: 1 }]);
+        });
+        hide('#press', 18.0);
+        move('#pressed', 18.0, 0.32, [{ opacity: 1 }]);
+        show('#tiktok', 18.6, 0.5);
+
+        // Back to the title card, and tick the three steps off.
+        move('#card', 20.9, 0.5, [{ opacity: 1 }]);
+        $('.done').forEach((d, i) => move(d, 21.7 + i * 0.3, 0.32, [{ width: '28px' }]));
+      }
+
+      window.DURATION = DURATION;
+      window.seek = (ms) => all.forEach((a) => { a.pause(); a.currentTime = ms; });
+      const frame = document.getElementById('frame');
+      const fit = () => { frame.style.transform = 'scale(' + Math.min(innerWidth / 1280, innerHeight / 720) + ')'; };
+      addEventListener('resize', fit);
+      fit();
+      document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {})))).then(() => {
+        build();
+        if (location.search.includes('render')) window.seek(0);
+        window.READY = true;
+      });
+    </script>
+  </body>
+</html>
