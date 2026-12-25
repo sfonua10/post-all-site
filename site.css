@@ -1,13 +1,17 @@
 /* The public pages for Post All. No scripts, and nothing loaded from another site: a page about privacy should not
-   make the reader's browser call anyone else. So the typefaces are the reader's own, in the app's order of choice. */
+   make the reader's browser call anyone else. So the typefaces are the reader's own, in the app's order of choice.
+   The colours are taken from the icon (site/icon-1024.png). */
 :root {
-  --paper: #ece7da;
-  --paper-deep: #e1dbca;
-  --ink: #16140f;
-  --ink-soft: #57523f;
-  --rule: rgba(22, 20, 15, 0.18);
-  --red: #df3d17;
-  --red-ink: #b52d0b;
+  --blue: #2102fc;
+  --violet: #8602fb;
+  --sweep: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
+  --paper: #f7f6ff;
+  --paper-deep: #e9e6ff;
+  --ink: #100a35;
+  --ink-soft: #57527c;
+  --rule: rgba(16, 10, 53, 0.15);
+  --accent: #4a03fb;
+  --accent-ink: #3602c9;
   --display: 'Big Shoulders Display', 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
   --text: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Martian Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -79,7 +83,7 @@ body {
 .top nav a:hover,
 .top nav a[aria-current='page'] {
   color: var(--ink);
-  box-shadow: 0 2px 0 var(--red);
+  box-shadow: 0 2px 0 var(--accent);
 }
 
 h1 {
@@ -87,6 +91,19 @@ h1 {
   font: 900 clamp(3.4rem, 13vw, 6.5rem)/0.88 var(--display);
   letter-spacing: -0.005em;
   text-transform: uppercase;
+  color: var(--blue);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 {
+    width: fit-content;
+    max-width: 100%;
+    padding-bottom: 0.06em;
+    background: var(--sweep);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 .dated {
@@ -97,13 +114,13 @@ h1 {
   text-transform: uppercase;
 }
 
-/* The short version, on the dark card the app uses for the video. */
+/* The short version, on the icon's own colours. */
 .short {
   position: relative;
   margin: 2.4rem 0 3rem;
   padding: 1.6rem 1.7rem 1.7rem;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--sweep);
+  color: #fff;
 }
 
 .short::before,
@@ -113,22 +130,22 @@ h1 {
   bottom: -0.6rem;
   width: 0.8rem;
   height: 0.8rem;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--accent);
 }
 
 .short::before {
   left: -0.6rem;
-  border-left: 2px solid var(--ink);
+  border-left: 2px solid var(--blue);
 }
 
 .short::after {
   right: -0.6rem;
-  border-right: 2px solid var(--ink);
+  border-right: 2px solid var(--violet);
 }
 
 .short h2 {
   margin: 0 0 0.9rem;
-  color: var(--red);
+  color: rgba(255, 255, 255, 0.78);
   font: 500 0.68rem/1 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -142,7 +159,7 @@ h1 {
 
 .short li {
   padding: 0.55rem 0;
-  border-top: 1px solid rgba(236, 231, 218, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
   font-size: 1.06rem;
   line-height: 1.45;
 }
@@ -169,7 +186,7 @@ section > .no {
   grid-row: 1 / span 20;
   font: 800 2rem/1 var(--display);
   color: transparent;
-  -webkit-text-stroke: 1.2px var(--ink);
+  -webkit-text-stroke: 1.2px var(--accent);
 }
 
 section > :not(.no) {
@@ -199,22 +216,22 @@ section li {
 }
 
 section li::marker {
-  color: var(--red-ink);
+  color: var(--accent);
 }
 
 a {
   color: var(--ink);
-  text-decoration-color: var(--red);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--red-ink);
+  color: var(--accent-ink);
 }
 
 a:focus-visible {
-  outline: 2px solid var(--red);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -265,7 +282,7 @@ code {
 }
 
 .doors a:hover {
-  color: var(--red-ink);
+  color: var(--accent-ink);
 }
 
 footer {
