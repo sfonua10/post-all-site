@@ -24,7 +24,7 @@
 }
 
 /* Section headings on this page are a size up from the ones on the pages you read through. */
-main > section > h2,
+.more > h2,
 .how-top h2,
 .kept h2 {
   font-size: clamp(32px, 3.6vw, 40px);
@@ -150,8 +150,19 @@ main > section > h2,
   fill: var(--pine);
 }
 
+/* The arrows and the posts they point at share one box. The arrows stretch to the height of the list and every post
+   is the same height, so each arrow ends at the middle of its post however the words wrap. */
+
+.out {
+  flex: 1 1 352px;
+  min-width: 0;
+  display: flex;
+  gap: 16px;
+}
+
 .arrows {
   flex: none;
+  width: 56px;
   fill: none;
   stroke: var(--leaf);
   stroke-width: 2;
@@ -159,9 +170,15 @@ main > section > h2,
   stroke-linejoin: round;
 }
 
+.arrows path {
+  vector-effect: non-scaling-stroke;
+}
+
 .posts {
-  flex: 1 1 280px;
+  flex: 1;
   min-width: 0;
+  display: grid;
+  grid-auto-rows: 1fr;
   list-style: none;
   border-top: 1px solid var(--line);
 }
@@ -239,14 +256,8 @@ main > section > h2,
 .brief .ticks,
 .kept .ticks {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px 48px;
-}
-
-.brief li + li,
-.kept li + li,
-.steps li + li {
-  margin-top: 0;
 }
 
 /* How it works: the video, then the three steps in words. */
@@ -280,7 +291,7 @@ main > section > h2,
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px 48px;
   margin-top: 32px;
   list-style: none;
@@ -370,6 +381,12 @@ main > section > h2,
     grid-template-columns: minmax(0, 1fr);
     padding: 48px 0;
   }
+
+  .brief .ticks,
+  .kept .ticks,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 760px) {
@@ -388,7 +405,7 @@ main > section > h2,
     display: none;
   }
 
-  .posts {
+  .out {
     flex: none;
   }
 
@@ -418,5 +435,17 @@ main > section > h2,
   .tick,
   .arrows {
     stroke: CanvasText;
+  }
+
+  /* Three of the marks are black, and would vanish on a dark theme. Keep each on a white chip. */
+  .posts img,
+  .app img {
+    forced-color-adjust: none;
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  .play svg {
+    fill: CanvasText;
   }
 }

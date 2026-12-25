@@ -52,11 +52,13 @@
           <a href="delete-data.html">Delete your data</a>
         </nav>
       </header>
+    </div>
 
-      <main>
+    <main>
+      <div class="wrap">
         <div class="pitch">
           <div class="pitch-words">
-            <h1>One video.<br />All your apps.</h1>
+            <h1>One video. <br />All your apps.</h1>
             <p class="lead">
               Drop It Once runs on your own computer. Drop in a video, say what it is in one line, and it posts to your own YouTube, Instagram, Facebook and X accounts, each with its own caption for you to edit. For TikTok it gets the file and the caption ready, and you post there yourself.
             </p>
@@ -64,6 +66,7 @@
           </div>
 
           <figure class="fan">
+            <figcaption class="hidden">One video and one line become four posts:</figcaption>
             <div class="clip">
               <div class="video">
                 <svg aria-hidden="true" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice">
@@ -76,8 +79,8 @@
               </div>
               <p>“First ride on the new trail behind the house”</p>
             </div>
-            <svg class="arrows" aria-hidden="true" width="56" height="320" viewBox="0 0 56 320"><path d="M2 160 C30 160 26 40 52 40M45 34l7 6-7 6" /><path d="M2 160 C30 160 26 120 52 120M45 114l7 6-7 6" /><path d="M2 160 C30 160 26 200 52 200M45 194l7 6-7 6" /><path d="M2 160 C30 160 26 280 52 280M45 274l7 6-7 6" /></svg>
-            <figcaption class="hidden">One video and one line become four posts:</figcaption>
+            <div class="out">
+            <svg class="arrows" aria-hidden="true" viewBox="0 0 56 320" preserveAspectRatio="none"><path d="M2 160 C30 160 26 40 52 40M45 34l7 6-7 6" /><path d="M2 160 C30 160 26 120 52 120M45 114l7 6-7 6" /><path d="M2 160 C30 160 26 200 52 200M45 194l7 6-7 6" /><path d="M2 160 C30 160 26 280 52 280M45 274l7 6-7 6" /></svg>
             <ul class="posts">
               <li>
                 <img src="logos/youtube.svg" alt="" width="20" height="20" />
@@ -100,6 +103,7 @@
                 <span class="state"><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg><span class="hidden">Posted</span></span>
               </li>
             </ul>
+            </div>
           </figure>
         </div>
 
@@ -264,27 +268,30 @@
             </p>
           </div>
         </section>
-      </main>
-    </div>
-
-    <section class="kept">
-      <div class="wrap">
-        <h2>It all stays on your computer.</h2>
-        <ul class="ticks">
-          <li>Drop It Once runs on your own computer. There is no Drop It Once account and no Drop It Once server.</li>
-          <li>Your sign-ins, your videos and your captions are kept on your computer and nowhere else.</li>
-          <li>A video leaves your computer only when you press Post, and it goes straight to the apps you picked.</li>
-        </ul>
-        <p class="actions">
-          <a class="button line" href="privacy.html">Read the privacy page</a>
-          <a class="plain" href="delete-data.html">Delete your data</a>
-        </p>
       </div>
-    </section>
+
+      <section class="kept">
+        <div class="wrap">
+          <h2>What stays on your computer</h2>
+          <ul class="ticks">
+            <li>Drop It Once runs on your own computer. There is no Drop It Once account and no Drop It Once server.</li>
+            <li>Your sign-ins, your videos and your captions are kept on your computer and nowhere else.</li>
+            <li>A video leaves your computer only when you press Post, and it goes straight to the apps you picked.</li>
+          </ul>
+          <p class="actions">
+            <a class="button line" href="privacy.html">Read the privacy page</a>
+            <a class="plain" href="delete-data.html">Delete your data</a>
+          </p>
+        </div>
+      </section>
+    </main>
 
     <footer class="wrap foot">
       <span>Drop It Once</span>
-      <span class="foot-links"><a href="privacy.html">Privacy</a><a href="delete-data.html">Delete your data</a></span>
+      <span class="foot-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="delete-data.html">Delete your data</a>
+      </span>
     </footer>
   </body>
 </html>

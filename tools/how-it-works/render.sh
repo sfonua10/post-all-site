@@ -1,6 +1,6 @@
 #!/bin/sh
 # Draws the "How it works" video again and writes it to media/. Needs Node with Playwright, and ffmpeg.
-# Run it after changing index.html here, or after changing the site's colours, typefaces or logos.
+# Run it after changing index.html here, or after changing the site's typeface or logo files.
 set -e
 cd "$(dirname "$0")"
 frames=$(mktemp -d)
