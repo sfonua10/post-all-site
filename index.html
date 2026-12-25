@@ -1,23 +1,51 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Post All: one video, all your apps</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drop It Once: post videos to YouTube, Instagram, Facebook, X</title>
     <meta
       name="description"
-      content="Post All runs on your own computer. Drop in one video, say what it is in one line, and it posts to your own YouTube, Instagram, Facebook and X accounts."
+      content="Drop It Once posts one video to your own YouTube, Instagram, Facebook and X accounts, checks the file first and gets it ready for TikTok. Runs on your computer."
     />
+    <link rel="canonical" href="https://sfonua10.github.io/post-all-site/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Drop It Once" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Drop It Once: post videos to YouTube, Instagram, Facebook, X" />
+    <meta
+      property="og:description"
+      content="Drop in one video. Drop It Once uploads it to your own YouTube, Instagram, Facebook and X accounts, and gets it ready for TikTok."
+    />
+    <meta property="og:url" content="https://sfonua10.github.io/post-all-site/" />
+    <meta property="og:image" content="https://sfonua10.github.io/post-all-site/share-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Drop It Once. One video. All your apps. YouTube, Instagram, Facebook, X." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content="Drop It Once. One video. All your apps. YouTube, Instagram, Facebook, X." />
+    <link rel="icon" href="favicon.png" type="image/png" />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="home.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Drop It Once",
+        "url": "https://sfonua10.github.io/post-all-site/",
+        "description": "Drop It Once uploads one video to your own YouTube, Instagram, Facebook and X accounts, and gets it ready for TikTok.",
+        "inLanguage": "en"
+      }
+    </script>
   </head>
   <body>
     <div class="wrap">
       <header class="top">
-        <a class="name" href="#top"><img src="icon-180.png" alt="" width="36" height="36" />Post All</a>
+        <a class="name" href="./"><img src="icon-180.png" alt="" width="36" height="36" />Drop It Once</a>
         <nav aria-label="Pages">
           <a href="#how">How it works</a>
           <a href="privacy.html">Privacy</a>
@@ -25,16 +53,14 @@
         </nav>
       </header>
 
-      <main id="top">
-        <section class="pitch">
+      <main>
+        <div class="pitch">
           <div class="pitch-words">
             <h1>One video.<br />All your apps.</h1>
             <p class="lead">
-              Drop in a video, say what it is in one line, and it posts to your own YouTube, Instagram, Facebook and X
-              accounts, each with its own words.
+              Drop It Once runs on your own computer. Drop in a video, say what it is in one line, and it posts to your own YouTube, Instagram, Facebook and X accounts, each with its own caption for you to edit. For TikTok it gets the file and the caption ready, and you post there yourself.
             </p>
             <a class="button" href="#how">See how it works</a>
-            <p class="note">Runs on your own computer. No Post All account, no Post All server.</p>
           </div>
 
           <figure class="fan">
@@ -75,7 +101,7 @@
               </li>
             </ul>
           </figure>
-        </section>
+        </div>
 
         <p class="where-to">
           <span class="quiet">Posts for you to</span>
@@ -85,6 +111,15 @@
           <span class="app"><img src="logos/x.svg" alt="" width="20" height="20" />X</span>
           <span class="quiet last">and gets <span class="app"><img src="logos/tiktok.svg" alt="" width="20" height="20" />TikTok</span> ready for you to post.</span>
         </p>
+
+        <section class="brief">
+          <h2 class="hidden">The short version</h2>
+          <ul class="ticks">
+            <li>One video from you becomes a post on YouTube, Instagram, Facebook and X.</li>
+            <li>The video file itself goes straight from your computer to each app, signed in as you.</li>
+            <li>Nothing is posted until you press Post.</li>
+          </ul>
+        </section>
 
         <section class="how" id="how">
           <div class="how-top">
@@ -106,21 +141,128 @@
           </video>
           <ol class="steps">
             <li>
-              <p class="step">Step 1</p>
-              <h3>Drop in a video</h3>
-              <p>One file. Your original is never changed.</p>
+              <p class="no">Step 1</p>
+              <h3>Drop it</h3>
+              <p>Drop a video on the page: MP4, MOV, M4V, WebM, MKV or AVI.</p>
             </li>
             <li>
-              <p class="step">Step 2</p>
-              <h3>Say what it is in one line</h3>
-              <p>Each app gets its own caption and title. Change any of them before you post.</p>
+              <p class="no">Step 2</p>
+              <h3>Say what it is</h3>
+              <p>One line: who is in it and what happens, in the words people would search. The file is checked while you type.</p>
             </li>
             <li>
-              <p class="step">Step 3</p>
-              <h3>Press Post</h3>
-              <p>The video goes straight from your computer to the apps you picked.</p>
+              <p class="no">Step 3</p>
+              <h3>Post</h3>
+              <p>Now, or at a time you pick. Click an app to leave it out; that choice is remembered.</p>
             </li>
           </ol>
+        </section>
+
+        <section class="more">
+          <h2>Where your video goes</h2>
+          <div>
+            <ul>
+              <li>
+                <strong>YouTube:</strong> a Short when the video is square or vertical and three minutes or less, and
+                an ordinary video otherwise. YouTube gets its own title as well as a description.
+              </li>
+              <li><strong>Instagram:</strong> a Reel.</li>
+              <li>
+                <strong>Facebook:</strong> a Reel on your Page when the video is 9:16 and 90 seconds or less, and a Page video
+                otherwise.
+              </li>
+              <li><strong>X:</strong> a post with the video in it.</li>
+              <li>
+                <strong>TikTok:</strong> the one app you post to yourself. Drop It Once hands you the caption to copy, the
+                file, and a link to TikTok's upload page.
+              </li>
+            </ul>
+            <p>
+              Each one is an upload of the video file itself, never a link to the video somewhere else. Instagram,
+              Facebook and TikTok need a video of at least 3 seconds.
+            </p>
+          </div>
+        </section>
+
+        <section class="more">
+          <h2>What it checks before you post</h2>
+          <div>
+            <p>Drop It Once reads the file and says in plain words what could hold the video back on each app:</p>
+            <ul>
+              <li>it is not vertical, or vertical but not full-screen 9:16;</li>
+              <li>it is smaller than 1080 by 1920;</li>
+              <li>it is too long for one of the apps;</li>
+              <li>it opens on a dark frame;</li>
+              <li>it is silent for the first second, or has no sound at all.</li>
+            </ul>
+            <p>
+              What every app takes is an MP4 with H.264 picture and AAC sound, no larger than 1080 by 1920, with a few
+              finer points such as 60 frames a second or fewer. If your file already is that, the original goes out
+              untouched. If only the wrapping or the sound is off, only that is changed and the picture is not
+              re-encoded. Otherwise the video is converted once, and you are told why.
+            </p>
+          </div>
+        </section>
+
+        <section class="more">
+          <h2>A caption for each app</h2>
+          <div>
+            <p>
+              The line that works on X is not the one that works on Instagram. With the caption writer turned on, Drop It Once
+              writes for each app separately, from your one line, a few frames of the video and the note about your
+              account: a title for
+              YouTube, a line worth answering on X, a few true hashtags where they help and none where they do not. You
+              can edit every caption before it goes.
+            </p>
+            <p>
+              The caption writer needs your own Claude key. Without one, your own line goes on every app and you edit
+              from there. What the writer sends, and to whom, is on the <a href="privacy.html">Privacy</a> page.
+            </p>
+          </div>
+        </section>
+
+        <section class="more">
+          <h2>Questions</h2>
+          <div>
+            <h3>Does Drop It Once post to TikTok?</h3>
+            <p>
+              It gets everything ready, and you post. TikTok lets only apps it has reviewed post publicly for you, so
+              Drop It Once hands you the caption to copy, the file, and a link to TikTok's upload page. You drag the file
+              in, paste and post.
+            </p>
+
+            <h3>Can I set a post for later?</h3>
+            <p>
+              Yes. Pick a time and the post is kept on your computer and sent at that time, so Drop It Once has to be
+              running then. If it was not, a post up to 15 minutes late still goes. Later than that it is not sent at
+              all, and is marked as not sent.
+            </p>
+
+            <h3>What does it need on Instagram and Facebook?</h3>
+            <p>
+              Facebook has to be a Page, and Instagram has to be a professional account (Creator or Business) linked to
+              that Page. That is what Meta asks of a tool that signs in the way Drop It Once does.
+            </p>
+
+            <h3>Does it label video made with AI?</h3>
+            <p>
+              Tick "Made with AI" and Drop It Once tells YouTube, X and Instagram that the video is AI-made, and Facebook
+              too when it goes up as a Reel, so each can label it. For a Facebook Page video it reminds you to set the
+              label on Facebook yourself. On TikTok, where you post by hand, the label is yours to set.
+            </p>
+
+            <h3>Will it get my video more views?</h3>
+            <p>
+              No tool can promise views. What a posting tool can do is make sure nothing about the upload holds a good
+              video back. The first two seconds of the video do the rest.
+            </p>
+
+            <h3>Where are my sign-ins and videos kept?</h3>
+            <p>
+              On your own computer. The <a href="privacy.html">Privacy</a> page says what is kept and what leaves your
+              computer, and <a href="delete-data.html">Delete your data</a> gives the steps to remove all of it.
+            </p>
+          </div>
         </section>
       </main>
     </div>
@@ -128,10 +270,10 @@
     <section class="kept">
       <div class="wrap">
         <h2>It all stays on your computer.</h2>
-        <ul class="promises">
-          <li><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>Post All runs on your own computer. There is no Post All account and no Post All server.</li>
-          <li><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>Your sign-ins, your videos and your captions are kept on your computer and nowhere else.</li>
-          <li><svg class="tick" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>A video leaves your computer only when you press Post, and it goes straight to the apps you picked.</li>
+        <ul class="ticks">
+          <li>Drop It Once runs on your own computer. There is no Drop It Once account and no Drop It Once server.</li>
+          <li>Your sign-ins, your videos and your captions are kept on your computer and nowhere else.</li>
+          <li>A video leaves your computer only when you press Post, and it goes straight to the apps you picked.</li>
         </ul>
         <p class="actions">
           <a class="button line" href="privacy.html">Read the privacy page</a>
@@ -140,8 +282,8 @@
       </div>
     </section>
 
-    <footer class="wrap">
-      <span>Post All</span>
+    <footer class="wrap foot">
+      <span>Drop It Once</span>
       <span class="foot-links"><a href="privacy.html">Privacy</a><a href="delete-data.html">Delete your data</a></span>
     </footer>
   </body>

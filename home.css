@@ -1,131 +1,6 @@
-/*
-  The front page of Post All.
-
-  Plain on purpose: white space, one green button, and the icon's arrow where one video becomes many posts. Like
-  the other pages here it has no scripts and loads nothing from another site: the typefaces, the logos and the
-  video are all files in this folder. The privacy and delete-data pages still use site.css.
-
-  The colours, sizes and gaps below are the whole system. Text is Pine or Soft on White or Mint (6:1 or better),
-  and the one button is White on Green (4.9:1).
-*/
-
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  src: url('fonts/bricolage-grotesque.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Instrument Sans';
-  src: url('fonts/instrument-sans.woff2') format('woff2');
-  font-weight: 400 700;
-  font-display: swap;
-}
-
-:root {
-  --white: #ffffff;
-  --pine: #062b24; /* all text */
-  --green: #0a7f6a; /* the one action, ticks and arrows */
-  --deep: #0b6b5a; /* hover, and green text on mint */
-  --mint: #e3f5ed; /* the one quiet tint */
-  --soft: #46615a; /* second-level text */
-  --line: #cfe6dc; /* hairlines */
-
-  --display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
-  --text: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  /* Gaps: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Corners: 12, or a full pill. */
-  --small: 15px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  background: var(--white);
-  color: var(--pine);
-  font: 400 18px/1.5 var(--text);
-}
-
-h1,
-h2,
-h3,
-p,
-ul,
-ol,
-figure {
-  margin: 0;
-  padding: 0;
-}
-
-ul,
-ol {
-  list-style: none;
-}
-
-h1,
-h2,
-h3,
-.name {
-  font-family: var(--display);
-  font-weight: 700;
-}
-
-h1 {
-  font-size: clamp(40px, 5.4vw, 64px);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-h2 {
-  font-size: clamp(32px, 3.6vw, 40px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-h3,
-.name {
-  font-size: 24px;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-a {
-  color: inherit;
-  text-underline-offset: 4px;
-}
-
-a:hover {
-  color: var(--deep);
-}
-
-:focus-visible {
-  outline: 3px solid var(--pine);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-img,
-svg,
-video {
-  display: block;
-}
-
-.wrap {
-  max-width: 1184px;
-  margin: 0 auto;
-  padding: 0 32px;
-}
+/* The parts only the front page has: the pitch, the picture of one video becoming four posts, the apps, the
+   "How it works" video and the long sections under it. Colours, typefaces and everything shared with the other two
+   pages are in site.css, which this page loads first. */
 
 /* For words that a screen reader should say but that a picture already shows. */
 .hidden {
@@ -142,54 +17,19 @@ video {
   width: 24px;
   height: 24px;
   fill: none;
-  stroke: var(--green);
+  stroke: var(--leaf);
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* The top of the page. */
-
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 24px;
-  padding: 16px 0;
-}
-
-.name {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  text-decoration: none;
-}
-
-.name img {
-  border-radius: 9px;
-}
-
-.top nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 32px;
-  font-size: var(--small);
-  font-weight: 600;
-}
-
-.top nav a,
-.foot-links a {
-  display: flex;
-  align-items: center;
-  min-height: 48px;
-  text-decoration: none;
-}
-
-.top nav a:hover,
-.foot-links a:hover {
-  text-decoration: underline;
+/* Section headings on this page are a size up from the ones on the pages you read through. */
+main > section > h2,
+.how-top h2,
+.kept h2 {
+  font-size: clamp(32px, 3.6vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 /* The pitch: what it is, and the one button. */
@@ -207,16 +47,9 @@ video {
   min-width: 0;
 }
 
-.lead {
-  max-width: 460px;
+.pitch .lead {
+  max-width: 520px;
   margin: 24px 0 32px;
-  font-size: 20px;
-}
-
-.note {
-  margin-top: 24px;
-  font-size: var(--small);
-  color: var(--soft);
 }
 
 .button {
@@ -224,9 +57,9 @@ video {
   align-items: center;
   min-height: 56px;
   padding: 0 32px;
-  border: 2px solid var(--green);
+  border: 2px solid var(--leaf);
   border-radius: 999px;
-  background: var(--green);
+  background: var(--leaf);
   color: var(--white);
   font-weight: 600;
   text-decoration: none;
@@ -234,8 +67,8 @@ video {
 }
 
 .button:hover {
-  border-color: var(--deep);
-  background: var(--deep);
+  border-color: var(--leaf-deep);
+  background: var(--leaf-deep);
   color: var(--white);
 }
 
@@ -248,9 +81,9 @@ video {
 }
 
 .button.line:hover {
-  border-color: var(--deep);
+  border-color: var(--leaf-deep);
   background: none;
-  color: var(--deep);
+  color: var(--leaf-deep);
 }
 
 .plain {
@@ -320,7 +153,7 @@ video {
 .arrows {
   flex: none;
   fill: none;
-  stroke: var(--green);
+  stroke: var(--leaf);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -329,6 +162,7 @@ video {
 .posts {
   flex: 1 1 280px;
   min-width: 0;
+  list-style: none;
   border-top: 1px solid var(--line);
 }
 
@@ -396,11 +230,29 @@ video {
   color: var(--pine);
 }
 
-/* How it works: the video, with the three steps written out for small screens and screen readers. */
+/* The short version, and the same three-across layout for what stays on your computer. */
+
+.brief {
+  padding: 48px 0 0;
+}
+
+.brief .ticks,
+.kept .ticks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 24px 48px;
+}
+
+.brief li + li,
+.kept li + li,
+.steps li + li {
+  margin-top: 0;
+}
+
+/* How it works: the video, then the three steps in words. */
 
 .how {
   padding: 96px 0;
-  scroll-margin-top: 0;
 }
 
 .how-top {
@@ -426,28 +278,40 @@ video {
   background: var(--white);
 }
 
-/* On a wide screen the picture on the video already shows the three steps, so the written ones are kept for
-   screen readers only. Below 960 wide the picture gets too small to read, so they are shown (see further down). */
 .steps {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.step {
-  font-size: var(--small);
-  font-weight: 600;
-  color: var(--deep);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 32px 48px;
+  margin-top: 32px;
+  list-style: none;
 }
 
 .steps h3 {
   margin: 4px 0 8px;
+  font: 700 24px/1.2 var(--display);
+  letter-spacing: -0.01em;
 }
 
 .steps li p:last-child {
   color: var(--soft);
+}
+
+/* The long sections: the heading on the left, the words on the right. */
+
+.more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px 64px;
+  padding: 64px 0;
+  border-top: 1px solid var(--line);
+}
+
+.more > div {
+  max-width: 680px;
+}
+
+.more h3:first-child {
+  margin-top: 0;
 }
 
 /* What stays on your computer. */
@@ -461,15 +325,8 @@ video {
   padding-bottom: 96px;
 }
 
-.promises {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-  gap: 32px 48px;
+.kept .ticks {
   margin: 48px 0;
-}
-
-.promises .tick {
-  margin-bottom: 12px;
 }
 
 .actions {
@@ -479,7 +336,7 @@ video {
   gap: 12px 32px;
 }
 
-footer {
+.foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -487,8 +344,6 @@ footer {
   gap: 0 32px;
   padding-top: 16px;
   padding-bottom: 32px;
-  font-size: var(--small);
-  color: var(--soft);
 }
 
 .foot-links {
@@ -497,29 +352,27 @@ footer {
   gap: 0 32px;
 }
 
-/* Below 960 wide the words in the video's picture drop under 15px, so the three steps are written out. */
+.foot-links a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: none;
+}
 
-@media (max-width: 960px) {
-  .steps {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-    gap: 32px;
-    margin-top: 32px;
+.foot-links a:hover {
+  text-decoration: underline;
+}
+
+/* Narrow screens: headings sit above their words, the arrows go, and the posts sit under the video. */
+
+@media (max-width: 860px) {
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 48px 0;
   }
 }
 
-/* Narrow screens: the arrows go and the posts sit under the video. */
-
 @media (max-width: 760px) {
-  .wrap {
-    padding: 0 24px;
-  }
-
   .pitch {
     gap: 48px;
     padding: 48px 0 64px;
@@ -547,16 +400,11 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   .button {
     transition: none;
   }
 }
 
-/* When someone has asked their computer for its own high-contrast colours, keep the edges that carry meaning. */
 @media (forced-colors: active) {
   .button {
     border: 2px solid ButtonText;
