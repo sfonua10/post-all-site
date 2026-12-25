@@ -1,4 +1,4 @@
-/* The public pages for Post All. No scripts, and nothing loaded from another site: a page about privacy should not
+/* The public pages for Drop It Once. No scripts, and nothing loaded from another site: a page about privacy should not
    make the reader's browser call anyone else. So the typefaces are the reader's own, in the app's order of choice.
    The colours are the brand's teal and green, the same two the icon is made in (brand/make-icons.py reads them from
    here). Every pair of colours used together is checked for contrast by brand/check-colours.py: run it after any
