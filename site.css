@@ -1,0 +1,302 @@
+/* The public pages for Post All. No scripts, and nothing loaded from another site: a page about privacy should not
+   make the reader's browser call anyone else. So the typefaces are the reader's own, in the app's order of choice. */
+:root {
+  --paper: #ece7da;
+  --paper-deep: #e1dbca;
+  --ink: #16140f;
+  --ink-soft: #57523f;
+  --rule: rgba(22, 20, 15, 0.18);
+  --red: #df3d17;
+  --red-ink: #b52d0b;
+  --display: 'Big Shoulders Display', 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --text: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Martian Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--text);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+/* The name and the mark, as in the app. */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--ink);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+  text-decoration: none;
+  font: 800 1.7rem/1 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.name img {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.5rem;
+}
+
+.top nav {
+  display: flex;
+  gap: 1.2rem;
+  font: 500 0.68rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.top nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 0.5rem 0;
+}
+
+.top nav a:hover,
+.top nav a[aria-current='page'] {
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--red);
+}
+
+h1 {
+  margin: 3.2rem 0 0.4rem;
+  font: 900 clamp(3.4rem, 13vw, 6.5rem)/0.88 var(--display);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+
+.dated {
+  margin: 0.9rem 0 0;
+  color: var(--ink-soft);
+  font: 400 0.7rem/1.5 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The short version, on the dark card the app uses for the video. */
+.short {
+  position: relative;
+  margin: 2.4rem 0 3rem;
+  padding: 1.6rem 1.7rem 1.7rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.short::before,
+.short::after {
+  content: '';
+  position: absolute;
+  bottom: -0.6rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.short::before {
+  left: -0.6rem;
+  border-left: 2px solid var(--ink);
+}
+
+.short::after {
+  right: -0.6rem;
+  border-right: 2px solid var(--ink);
+}
+
+.short h2 {
+  margin: 0 0 0.9rem;
+  color: var(--red);
+  font: 500 0.68rem/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.short ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.short li {
+  padding: 0.55rem 0;
+  border-top: 1px solid rgba(236, 231, 218, 0.2);
+  font-size: 1.06rem;
+  line-height: 1.45;
+}
+
+.short li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.short li:last-child {
+  padding-bottom: 0;
+}
+
+/* Each part: its number in outline, as the app numbers its steps. */
+section {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  column-gap: 0.6rem;
+  padding: 1.5rem 0 0.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+section > .no {
+  grid-row: 1 / span 20;
+  font: 800 2rem/1 var(--display);
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--ink);
+}
+
+section > :not(.no) {
+  grid-column: 2;
+}
+
+h2 {
+  margin: 0.15rem 0 0.5rem;
+  font: 800 1.45rem/1.05 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 0.9rem;
+}
+
+section ul,
+section ol {
+  padding-left: 1.15rem;
+}
+
+section li {
+  margin-bottom: 0.4rem;
+}
+
+section li::marker {
+  color: var(--red-ink);
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--red-ink);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+code {
+  padding: 0.08em 0.35em;
+  background: var(--paper-deep);
+  font: 500 0.82em var(--mono);
+}
+
+.where {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* The front page. */
+.lead {
+  max-width: 30rem;
+  margin: 1.4rem 0 2.4rem;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.doors {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 3px solid var(--ink);
+}
+
+.doors a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+  font: 800 1.6rem/1 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.doors a span {
+  color: var(--ink-soft);
+  font: 400 0.7rem/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-align: right;
+}
+
+.doors a:hover {
+  color: var(--red-ink);
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 3px solid var(--ink);
+  color: var(--ink-soft);
+  font: 400 0.68rem/1.7 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+footer a {
+  color: inherit;
+}
+
+@media (max-width: 34rem) {
+  section {
+    grid-template-columns: 1fr;
+  }
+
+  section > .no {
+    grid-row: auto;
+    margin-bottom: 0.3rem;
+  }
+
+  section > :not(.no) {
+    grid-column: 1;
+  }
+
+  .top nav {
+    gap: 0.9rem;
+  }
+}
