@@ -1,17 +1,19 @@
 /* The public pages for Post All. No scripts, and nothing loaded from another site: a page about privacy should not
    make the reader's browser call anyone else. So the typefaces are the reader's own, in the app's order of choice.
-   The colours are taken from the icon (site/icon-1024.png). */
+   The colours are the brand's teal and green, the same two the icon is made in (brand/make-icons.py reads them from
+   here). Every pair of colours used together is checked for contrast by brand/check-colours.py: run it after any
+   change to these values. */
 :root {
-  --blue: #2102fc;
-  --violet: #8602fb;
-  --sweep: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
-  --paper: #f7f6ff;
-  --paper-deep: #e9e6ff;
-  --ink: #100a35;
-  --ink-soft: #57527c;
-  --rule: rgba(16, 10, 53, 0.15);
-  --accent: #4a03fb;
-  --accent-ink: #3602c9;
+  --teal: #08798f;
+  --green: #0e8345;
+  --sweep: linear-gradient(135deg, var(--teal) 0%, var(--green) 100%);
+  --paper: #f3faf7;
+  --paper-deep: #dcf1e9;
+  --ink: #06251f;
+  --ink-soft: #3d5a54;
+  --rule: rgba(6, 37, 31, 0.18);
+  --accent: #08736a;
+  --accent-ink: #075e55;
   --display: 'Big Shoulders Display', 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
   --text: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Martian Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
@@ -91,7 +93,7 @@ h1 {
   font: 900 clamp(3.4rem, 13vw, 6.5rem)/0.88 var(--display);
   letter-spacing: -0.005em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--teal);
 }
 
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -106,6 +108,13 @@ h1 {
   }
 }
 
+@media (forced-colors: active) {
+  h1 {
+    background: none;
+    color: CanvasText;
+  }
+}
+
 .dated {
   margin: 0.9rem 0 0;
   color: var(--ink-soft);
@@ -114,13 +123,30 @@ h1 {
   text-transform: uppercase;
 }
 
-/* The short version, on the icon's own colours. */
+/* The short version, on the icon's own colours. White on the sweep is at least 4.8 to 1 at its weakest point. The
+   see-through border is for people whose system replaces every colour (Windows high contrast): the sweep goes, and
+   the border is what still marks the box. */
 .short {
   position: relative;
   margin: 2.4rem 0 3rem;
   padding: 1.6rem 1.7rem 1.7rem;
+  border: 1px solid transparent;
   background: var(--sweep);
   color: #fff;
+}
+
+.short a {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+.short a:hover {
+  color: #fff;
+  text-decoration-thickness: 3px;
+}
+
+.short a:focus-visible {
+  outline-color: #fff;
 }
 
 .short::before,
@@ -135,17 +161,17 @@ h1 {
 
 .short::before {
   left: -0.6rem;
-  border-left: 2px solid var(--blue);
+  border-left: 2px solid var(--teal);
 }
 
 .short::after {
   right: -0.6rem;
-  border-right: 2px solid var(--violet);
+  border-right: 2px solid var(--green);
 }
 
 .short h2 {
   margin: 0 0 0.9rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: #fff;
   font: 500 0.68rem/1 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -186,7 +212,7 @@ section > .no {
   grid-row: 1 / span 20;
   font: 800 2rem/1 var(--display);
   color: transparent;
-  -webkit-text-stroke: 1.2px var(--accent);
+  -webkit-text-stroke: 1.5px var(--accent-ink);
 }
 
 section > :not(.no) {
