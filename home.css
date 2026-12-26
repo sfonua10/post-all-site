@@ -1,0 +1,451 @@
+/* The parts only the front page has: the pitch, the picture of one video becoming four posts, the apps, the
+   "How it works" video and the long sections under it. Colours, typefaces and everything shared with the other two
+   pages are in site.css, which this page loads first. */
+
+/* For words that a screen reader should say but that a picture already shows. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tick {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Section headings on this page are a size up from the ones on the pages you read through. */
+.more > h2,
+.how-top h2,
+.kept h2 {
+  font-size: clamp(32px, 3.6vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* The pitch: what it is, and the one button. */
+
+.pitch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 64px;
+  padding: 96px 0;
+}
+
+.pitch-words {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.pitch .lead {
+  max-width: 520px;
+  margin: 24px 0 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 32px;
+  border: 2px solid var(--leaf);
+  border-radius: 999px;
+  background: var(--leaf);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms, border-color 160ms;
+}
+
+.button:hover {
+  border-color: var(--leaf-deep);
+  background: var(--leaf-deep);
+  color: var(--white);
+}
+
+.button.line {
+  min-height: 48px;
+  padding: 0 24px;
+  border-color: var(--pine);
+  background: none;
+  color: var(--pine);
+}
+
+.button.line:hover {
+  border-color: var(--leaf-deep);
+  background: none;
+  color: var(--leaf-deep);
+}
+
+.plain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 600;
+}
+
+/* One video on the left, its four posts on the right. */
+
+.fan {
+  flex: 1 1 500px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.clip {
+  flex: none;
+  width: 150px;
+}
+
+.clip p {
+  margin-top: 12px;
+  font-size: var(--small);
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.video {
+  position: relative;
+  height: 266px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--mint);
+}
+
+.video > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.play svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--pine);
+}
+
+/* The arrows and the posts they point at share one box. The arrows stretch to the height of the list and every post
+   is the same height, so each arrow ends at the middle of its post however the words wrap. */
+
+.out {
+  flex: 1 1 352px;
+  min-width: 0;
+  display: flex;
+  gap: 16px;
+}
+
+.arrows {
+  flex: none;
+  width: 56px;
+  fill: none;
+  stroke: var(--leaf);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.arrows path {
+  vector-effect: non-scaling-stroke;
+}
+
+.posts {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-auto-rows: 1fr;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.posts li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 80px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.posts li > span:not(.state) {
+  flex: 1;
+  min-width: 0;
+}
+
+.posts strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.posts .words {
+  display: block;
+  font-size: var(--small);
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.posts img,
+.app img {
+  flex: none;
+}
+
+/* The apps it posts to. */
+
+.where-to {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--small);
+}
+
+.quiet {
+  color: var(--soft);
+}
+
+.quiet.last {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.app {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--pine);
+}
+
+/* The short version, and the same three-across layout for what stays on your computer. */
+
+.brief {
+  padding: 48px 0 0;
+}
+
+.brief .ticks,
+.kept .ticks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 48px;
+}
+
+/* How it works: the video, then the three steps in words. */
+
+.how {
+  padding: 96px 0;
+}
+
+.how-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 32px;
+}
+
+.how-top p {
+  font-size: var(--small);
+  color: var(--soft);
+}
+
+.how video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 48px;
+  margin-top: 32px;
+  list-style: none;
+}
+
+.steps h3 {
+  margin: 4px 0 8px;
+  font: 700 24px/1.2 var(--display);
+  letter-spacing: -0.01em;
+}
+
+.steps li p:last-child {
+  color: var(--soft);
+}
+
+/* The long sections: the heading on the left, the words on the right. */
+
+.more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px 64px;
+  padding: 64px 0;
+  border-top: 1px solid var(--line);
+}
+
+.more > div {
+  max-width: 680px;
+}
+
+.more h3:first-child {
+  margin-top: 0;
+}
+
+/* What stays on your computer. */
+
+.kept {
+  background: var(--mint);
+}
+
+.kept .wrap {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.kept .ticks {
+  margin: 48px 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 32px;
+  padding-top: 16px;
+  padding-bottom: 32px;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+}
+
+.foot-links a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.foot-links a:hover {
+  text-decoration: underline;
+}
+
+/* Narrow screens: headings sit above their words, the arrows go, and the posts sit under the video. */
+
+@media (max-width: 860px) {
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 48px 0;
+  }
+
+  .brief .ticks,
+  .kept .ticks,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .pitch {
+    gap: 48px;
+    padding: 48px 0 64px;
+  }
+
+  .fan {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .arrows {
+    display: none;
+  }
+
+  .out {
+    flex: none;
+  }
+
+  .how,
+  .kept .wrap {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .button {
+    border: 2px solid ButtonText;
+  }
+
+  .video,
+  .how video {
+    border: 1px solid CanvasText;
+  }
+
+  .tick,
+  .arrows {
+    stroke: CanvasText;
+  }
+
+  /* Three of the marks are black, and would vanish on a dark theme. Keep each on a white chip. */
+  .posts img,
+  .app img {
+    forced-color-adjust: none;
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  .play svg {
+    fill: CanvasText;
+  }
+}

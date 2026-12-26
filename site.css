@@ -1,359 +1,342 @@
-/* The public pages for Drop It Once. No scripts, and nothing loaded from another site: a page about privacy should not
-   make the reader's browser call anyone else. So the typefaces are the reader's own, in the app's order of choice.
-   The colours are the brand's teal and green, the same two the icon is made in (brand/make-icons.py reads them from
-   here). Every pair of colours used together is checked for contrast by brand/check-colours.py: run it after any
-   change to these values. */
-:root {
-  --teal: #08798f;
-  --green: #0e8345;
-  --sweep: linear-gradient(135deg, var(--teal) 0%, var(--green) 100%);
-  --paper: #f3faf7;
-  --paper-deep: #dcf1e9;
-  --ink: #06251f;
-  --ink-soft: #3d5a54;
-  --rule: rgba(6, 37, 31, 0.18);
-  --accent: #08736a;
-  --accent-ink: #075e55;
-  --display: 'Big Shoulders Display', 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
-  --text: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'Martian Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+/* The public pages for Drop It Once. No scripts, and nothing loaded from another site: a page about privacy should
+   not make the reader's browser call anyone else. So the typefaces are files in fonts/, not fetched from anywhere.
+
+   The look is plain on purpose: white space, one green for the thing to press, hairlines instead of boxes. This file
+   is shared by all three pages. home.css adds the parts only the front page has.
+
+   Text is Pine, Soft or Leaf-deep on White or Mint (5.6:1 or better). The one filled button is White on Leaf
+   (4.9:1). */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
 }
 
-* {
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  /* The two colours the icon is made in. brand/make-icons.py reads them from here; the pages do not use them. */
+  --teal: #08798f;
+  --green: #0e8345;
+
+  --white: #ffffff;
+  --pine: #062b24; /* all text */
+  --leaf: #0a7f6a; /* the one action, ticks and arrows */
+  --leaf-deep: #0b6b5a; /* hover, and green text on mint */
+  --mint: #e3f5ed; /* the one quiet tint */
+  --soft: #46615a; /* second-level text */
+  --line: #cfe6dc; /* hairlines */
+
+  --display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --text: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Gaps: 4, 8, 12, 16, 24, 32, 48, 64, 96. Corners: 12, or a full pill. Sizes: 64, 40, 24, 20, 18, 15. */
+  --small: 15px;
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7f6a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  background: var(--paper);
-  color: var(--ink);
-  font: 400 17px/1.6 var(--text);
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
+  background: var(--white);
+  color: var(--pine);
+  font: 400 18px/1.5 var(--text);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+.name {
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(40px, 5.4vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+h2,
+.name {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* A question on the front page. */
+h3 {
+  margin: 32px 0 8px;
+  font: 600 20px/1.35 var(--text);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  color: var(--leaf-deep);
+}
+
+:focus-visible {
+  outline: 3px solid var(--pine);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+img,
+svg,
+video {
+  display: block;
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--mint);
+  font: 0.9em var(--mono);
+}
+
+/* The page. The front page is wide (.wrap); the two pages you read through are narrow (.page). */
+
+.wrap,
+.page {
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.wrap {
+  max-width: 1184px;
 }
 
 .page {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 5rem;
+  max-width: 784px;
 }
 
-/* The name and the mark, as in the app. */
+/* The name and the mark, and the other pages. */
+
 .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.6rem 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 3px solid var(--ink);
+  gap: 0 24px;
+  padding: 16px 0;
 }
 
 .name {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
-  color: var(--ink);
+  gap: 12px;
+  min-height: 48px;
   text-decoration: none;
-  font: 800 1.7rem/1 var(--display);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
 }
 
 .name img {
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 0.5rem;
+  border-radius: 9px;
 }
 
 .top nav {
   display: flex;
-  gap: 1.2rem;
-  font: 500 0.68rem/1 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  flex-wrap: wrap;
+  gap: 0 32px;
+  font-size: var(--small);
+  font-weight: 600;
 }
 
 .top nav a {
-  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  min-height: 48px;
   text-decoration: none;
-  padding: 0.5rem 0;
 }
 
-.top nav a:hover,
+.top nav a:hover {
+  text-decoration: underline;
+}
+
 .top nav a[aria-current='page'] {
-  color: var(--ink);
-  box-shadow: 0 2px 0 var(--accent);
+  box-shadow: inset 0 -3px 0 var(--leaf);
 }
 
-h1 {
-  margin: 3.2rem 0 0.4rem;
-  font: 900 clamp(3.4rem, 13vw, 6.5rem)/0.88 var(--display);
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
+/* A page you read through: Privacy, and Delete your data. */
 
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  h1 {
-    width: fit-content;
-    max-width: 100%;
-    padding-bottom: 0.06em;
-    background: var(--sweep);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-
-@media (forced-colors: active) {
-  h1 {
-    background: none;
-    color: CanvasText;
-  }
+.page h1 {
+  margin-top: 64px;
 }
 
 .dated {
-  margin: 0.9rem 0 0;
-  color: var(--ink-soft);
-  font: 400 0.7rem/1.5 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin-top: 16px;
+  font-size: var(--small);
+  color: var(--soft);
 }
 
-/* The short version, on the icon's own colours. White on the sweep is at least 4.8 to 1 at its weakest point. The
-   see-through border is for people whose system replaces every colour (Windows high contrast): the sweep goes, and
-   the border is what still marks the box. */
+.lead {
+  font-size: 20px;
+}
+
+/* The short version: the few lines to read if you read nothing else. */
+
 .short {
-  position: relative;
-  margin: 2.4rem 0 3rem;
-  padding: 1.6rem 1.7rem 1.7rem;
-  border: 1px solid transparent;
-  background: var(--sweep);
-  color: #fff;
-}
-
-.short a {
-  color: #fff;
-  text-decoration-color: #fff;
-}
-
-.short a:hover {
-  color: #fff;
-  text-decoration-thickness: 3px;
-}
-
-.short a:focus-visible {
-  outline-color: #fff;
-}
-
-.short::before,
-.short::after {
-  content: '';
-  position: absolute;
-  bottom: -0.6rem;
-  width: 0.8rem;
-  height: 0.8rem;
-  border-bottom: 2px solid var(--accent);
-}
-
-.short::before {
-  left: -0.6rem;
-  border-left: 2px solid var(--teal);
-}
-
-.short::after {
-  right: -0.6rem;
-  border-right: 2px solid var(--green);
+  margin-top: 48px;
+  padding: 32px;
+  border-radius: 12px;
+  background: var(--mint);
 }
 
 .short h2 {
-  margin: 0 0 0.9rem;
-  color: #fff;
-  font: 500 0.68rem/1 var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  margin-bottom: 16px;
+  font: 600 var(--small) / 1.45 var(--text);
+  letter-spacing: 0;
+  color: var(--leaf-deep);
 }
 
-.short ul {
-  margin: 0;
-  padding: 0;
+.short ul,
+.ticks {
   list-style: none;
 }
 
-.short li {
-  padding: 0.55rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
-  font-size: 1.06rem;
-  line-height: 1.45;
+.short li,
+.ticks li {
+  padding-left: 36px;
+  background: var(--tick) 0 2px / 24px 24px no-repeat;
 }
 
-.short li:first-child {
-  border-top: 0;
-  padding-top: 0;
+.short li + li {
+  margin-top: 12px;
 }
 
-.short li:last-child {
-  padding-bottom: 0;
+.page section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
 }
 
-/* Each part: its number in outline, as the app numbers its steps. */
-section {
-  display: grid;
-  grid-template-columns: 3.6rem 1fr;
-  column-gap: 0.6rem;
-  padding: 1.5rem 0 0.6rem;
-  border-top: 1px solid var(--rule);
+.no {
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--leaf-deep);
 }
 
-section > .no {
-  grid-row: 1 / span 20;
-  font: 800 2rem/1 var(--display);
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent-ink);
+.page section h2 {
+  margin: 4px 0 16px;
 }
 
-section > :not(.no) {
-  grid-column: 2;
+section p + p,
+section p + ul,
+section ul + p {
+  margin-top: 16px;
 }
 
-h2 {
-  margin: 0.15rem 0 0.5rem;
-  font: 800 1.45rem/1.05 var(--display);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+section ul:not(.ticks) {
+  padding-left: 24px;
 }
 
-/* A question on the front page. Ink on paper, like the words under it. */
-h3 {
-  margin: 1.3rem 0 0.25rem;
-  font: 600 1.06rem/1.35 var(--text);
-}
-
-h2 + h3 {
-  margin-top: 0.7rem;
-}
-
-p,
-ul,
-ol {
-  margin: 0 0 0.9rem;
-}
-
-section ul,
-section ol {
-  padding-left: 1.15rem;
-}
-
-section li {
-  margin-bottom: 0.4rem;
+section ul:not(.ticks) > li + li {
+  margin-top: 8px;
 }
 
 section li::marker {
-  color: var(--accent);
-}
-
-a {
-  color: var(--ink);
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-a:hover {
-  color: var(--accent-ink);
-}
-
-a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-code {
-  padding: 0.08em 0.35em;
-  background: var(--paper-deep);
-  font: 500 0.82em var(--mono);
+  color: var(--leaf-deep);
+  font-weight: 600;
 }
 
 .where {
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
-/* The front page. */
-.lead {
-  max-width: 30rem;
-  margin: 1.4rem 0 2.4rem;
-  font-size: 1.2rem;
-  line-height: 1.5;
-}
-
-.doors {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 3px solid var(--ink);
-}
-
-section + .doors {
-  margin-top: 2.4rem;
-}
-
-.doors a {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--rule);
-  text-decoration: none;
-  font: 800 1.6rem/1 var(--display);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.doors a span {
-  color: var(--ink-soft);
-  font: 400 0.7rem/1.4 var(--mono);
-  letter-spacing: 0.06em;
-  text-align: right;
-}
-
-.doors a:hover {
-  color: var(--accent-ink);
+  font-size: var(--small);
+  color: var(--soft);
 }
 
 footer {
-  margin-top: 3rem;
-  padding-top: 1rem;
-  border-top: 3px solid var(--ink);
-  color: var(--ink-soft);
-  font: 400 0.68rem/1.7 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--small);
+  color: var(--soft);
 }
 
-footer a {
-  color: inherit;
+.page footer {
+  margin-top: 64px;
+  padding: 12px 0 36px;
+  border-top: 1px solid var(--line);
 }
 
-@media (max-width: 34rem) {
-  section {
-    grid-template-columns: 1fr;
-  }
+/* Room to press each link with a thumb. */
+.page footer a {
+  display: inline-block;
+  padding: 12px 0;
+}
 
-  section > .no {
-    grid-row: auto;
-    margin-bottom: 0.3rem;
-  }
-
-  section > :not(.no) {
-    grid-column: 1;
+@media (max-width: 760px) {
+  .wrap,
+  .page {
+    padding: 0 24px;
   }
 
   .top nav {
-    gap: 0.9rem;
+    gap: 0 24px;
+  }
+
+  .page h1 {
+    margin-top: 32px;
+  }
+
+  .short {
+    padding: 24px;
+  }
+}
+
+/* The smallest phones: a little less edge, so the three links at the top stay on one line. */
+@media (max-width: 359px) {
+  .wrap,
+  .page {
+    padding: 0 16px;
+  }
+
+  .top nav {
+    gap: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* When someone has asked their computer for its own high-contrast colours, keep the edges that carry meaning. */
+@media (forced-colors: active) {
+  .short {
+    border: 1px solid CanvasText;
+  }
+
+  .top nav a[aria-current='page'] {
+    border-bottom: 3px solid CanvasText;
   }
 }
